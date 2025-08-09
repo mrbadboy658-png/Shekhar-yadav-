@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meat Basket</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fff5f5;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+    header {
+        background-color: #d32f2f;
+        color: white;
+        padding: 15px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+    .logo {
+        width: 150px;
+        margin: 50px auto;
+        display: block;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    .logo:hover {
+        transform: scale(1.05);
+    }
+    .product {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 15px auto;
+        display: block;
+        max-width: 300px;
+        background: white;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+    }
+    .product img {
+        width: 100%;
+        border-radius: 10px;
+    }
+    button {
+        background-color: #d32f2f;
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 5px;
+        margin-top: 10px;
+        width: 90%;
+        max-width: 280px;
+    }
+    button:hover {
+        background-color: #b71c1c;
+    }
+    #orderForm {
+        display: none;
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+        max-width: 350px;
+        margin: auto;
+    }
+    input, select {
+        padding: 8px;
+        margin: 5px;
+        width: 90%;
+        max-width: 300px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+</style>
+</head>
+<body>
+
+<header>Meat Basket</header>
+
+<!-- Logo Screen -->
+<div id="logoScreen">
+    <img class="logo" src="https://i.ibb.co/mV38hs7T/Realty-about1722952340.png" alt="Meat Basket Logo" onclick="showProducts()">
+</div>
+
+<!-- Product List -->
+<div id="productList" style="display:none;">
+    <div class="product">
+        <img src="https://i.ibb.co/20F3Tzxq/raw-chicken-fillet-with-garlic-pepper-rosemary-wooden-chopping-board.jpg" alt="Chicken">
+        <h3>Fresh Chicken</h3>
+        <select id="chickenQty">
+            <option value="">Select Quantity</option>
+            <option>1 Kg</option><option>2 Kg</option><option>3 Kg</option><option>4 Kg</option>
+            <option>5 Kg</option><option>6 Kg</option><option>7 Kg</option><option>8 Kg</option>
+            <option>9 Kg</option><option>10 Kg</option>
+        </select>
+        <button onclick="orderNow('Chicken')">Order Now</button>
+    </div>
+
+    <div class="product">
+        <img src="https://i.ibb.co/PZY4C7Nm/raw-lamb-chops-with-spices-herbs-close-up-wooden-background.jpg" alt="Mutton">
+        <h3>Fresh Mutton</h3>
+        <select id="muttonQty">
+            <option value="">Select Quantity</option>
+            <option>1 Kg</option><option>2 Kg</option><option>3 Kg</option><option>4 Kg</option>
+            <option>5 Kg</option><option>6 Kg</option><option>7 Kg</option><option>8 Kg</option>
+            <option>9 Kg</option><option>10 Kg</option>
+        </select>
+        <button onclick="orderNow('Mutton')">Order Now</button>
+    </div>
+</div>
+
+<!-- Order Form -->
+<div id="orderForm">
+    <h2>Enter Your Details</h2>
+    <input type="text" id="custName" placeholder="Full Name" required><br>
+    <input type="text" id="custPhone" placeholder="Phone Number" maxlength="10" required><br>
+    <input type="text" id="custAddress" placeholder="Full Address" required><br>
+    <button onclick="sendOrder()">Confirm Order</button>
+    <button style="background:#888;" onclick="goBack()">Back</button>
+</div>
+
+<script>
+    let selectedItem = "";
+    let selectedQty = "";
+
+    function showProducts() {
+        document.getElementById("logoScreen").style.display = "none";
+        document.getElementById("productList").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    function orderNow(item) {
+        selectedItem = item;
+        selectedQty = document.getElementById(item.toLowerCase() + "Qty").value;
+        if (selectedQty === "") {
+            alert("Please select quantity first!");
+            return;
+        }
+        document.getElementById("productList").style.display = "none";
+        document.getElementById("orderForm").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+        document.getElementById("orderForm").style.display = "none";
+        document.getElementById("productList").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+
+    function sendOrder() {
+        let name = document.getElementById("custName").value.trim();
+        let phone = document.getElementById("custPhone").value.trim();
+        let address = document.getElementById("custAddress").value.trim();
+
+        if (!name || !phone || !address) {
+            alert("Please fill all details!");
+            return;
+        }
+        if (phone.length !== 10 || isNaN(phone)) {
+            alert("Please enter a valid 10-digit phone number!");
+            return;
+        }
+
+        let message = `New Meat Basket Order:%0AItem: ${selectedItem}%0AQuantity: ${selectedQty}%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}`;
+        let whatsappUrl = `https://wa.me/916302787346?text=${message}`;
+
+        window.open(whatsappUrl, "_blank");
+        goBack();
+    }
+</script>
+
+</body>
+</html>
